@@ -1,0 +1,136 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/*
+ * DOT Architectural Studio — Design System (فارسی / RTL)
+ */
+
+@theme {
+  --color-ink: #0B0B0B;
+  --color-ink-soft: #111110;
+  --color-graphite: #1C1B19;
+  --color-graphite-line: #2A2825;
+  --color-ivory: #F6F4EF;
+  --color-mist: #948F86;
+  --color-brass: #C8A97E;
+  --color-brass-soft: #DCC7A3;
+  --color-brass-dim: #8A7355;
+
+  --color-background: #0B0B0B;
+  --color-foreground: #F6F4EF;
+  --color-border: #2A2825;
+
+  --font-display: "Vazirmatn", "Bricolage Grotesque", sans-serif;
+  --font-body: "Vazirmatn", "Inter", sans-serif;
+  --font-mono: "Vazirmatn", "IBM Plex Mono", monospace;
+  --font-sans: "Vazirmatn", "Inter", sans-serif;
+  --font-latin: "Bricolage Grotesque", sans-serif;
+
+  --tracking-widest2: 0.25em;
+
+  --container-studio: 1600px;
+
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+  }
+  html.lenis {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    background-color: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  /* Persian tracking is tighter — Latin-style wide letter-spacing breaks joining */
+  html[lang="fa"] .tracking-widest2 {
+    letter-spacing: 0.08em;
+  }
+  html[lang="fa"] [class*="tracking-\["] {
+    letter-spacing: 0.06em;
+  }
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2825;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brass-dim);
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-brass);
+    outline-offset: 4px;
+  }
+}
+
+@utility font-latin {
+  font-family: var(--font-latin);
+}
+
+@utility glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility glass-strong {
+  background: rgba(11, 11, 11, 0.55);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@utility reg-corners {
+  position: relative;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba(200, 169, 126, 0.6);
+    pointer-events: none;
+  }
+  &::before {
+    top: 0;
+    left: 0;
+    border-top: 1px solid;
+    border-left: 1px solid;
+  }
+  &::after {
+    bottom: 0;
+    right: 0;
+    border-bottom: 1px solid;
+    border-right: 1px solid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
